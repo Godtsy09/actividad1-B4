@@ -1,1 +1,25 @@
-<p>videojuegos works!</p>
+<section class="videojuegos">
+  <header class="videojuegos__header">
+    <h1 class="videojuegos__title">Tienda de Videojuegos</h1>
+    <p class="videojuegos__subtitle">{{ videojuegos.length }} juegos disponibles</p>
+  </header>
+
+  <div class="videojuegos__grid">
+    @for (juego of videojuegos; track juego.id) {
+      <article class="juego-card">
+        <div class="juego-card__cover" [attr.data-genero]="juego.genero" [style.--cover-color]="juego.color">
+          <span class="juego-card__label">{{ juego.nombre.charAt(0) }}</span>
+        </div>
+        <div class="juego-card__body">
+          <h2 class="juego-card__name">{{ juego.nombre }}</h2>
+          <span class="juego-card__genero">{{ juego.genero }}</span>
+          <p class="juego-card__descripcion">{{ juego.descripcion }}</p>
+          <div class="juego-card__footer">
+            <span class="juego-card__precio">{{ juego.precio | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+            <button class="juego-card__buy" type="button">Comprar</button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

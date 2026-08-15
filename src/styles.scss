@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #14100d;
+  --surface: #1d1712;
+  --surface-raised: #251d15;
+  --border: #3a2f24;
+  --text: #f0e4c9;
+  --text-muted: #b3a184;
+  --accent: #c23b2a;
+  --accent-hover: #a93224;
+  --accent-contrast: #fff5eb;
+  --shadow: rgb(0 0 0 / 0.45);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}

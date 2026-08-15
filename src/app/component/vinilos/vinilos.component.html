@@ -1,1 +1,24 @@
-<p>vinilos works!</p>
+<section class="vinilos">
+  <header class="vinilos__header">
+    <h1 class="vinilos__title">Tienda de Vinilos</h1>
+    <p class="vinilos__subtitle">{{ vinilos.length }} discos disponibles</p>
+  </header>
+
+  <div class="vinilos__grid">
+    @for (vinilo of vinilos; track vinilo.id) {
+      <article class="vinilo-card">
+        <div class="vinilo-card__cover" [attr.data-categoria]="vinilo.categoria" [style.--cover-color]="vinilo.color">
+          <span class="vinilo-card__center-label">{{ vinilo.nombre.charAt(0) }}</span>
+        </div>
+        <div class="vinilo-card__body">
+          <h2 class="vinilo-card__name">{{ vinilo.nombre }}</h2>
+          <span class="vinilo-card__categoria">{{ vinilo.categoria }}</span>
+          <div class="vinilo-card__footer">
+            <span class="vinilo-card__precio">{{ vinilo.precio | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+            <button class="vinilo-card__buy" type="button">Comprar</button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
